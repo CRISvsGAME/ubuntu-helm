@@ -62,14 +62,13 @@ run_cmd() {
     fi
 }
 
-ARCH=$(dpkg --print-architecture)
 PKG_NAME="helm"
 REP_NAME="helm"
-GPG_LINK="https://baltocdn.com/helm/signing.asc"
+GPG_LINK="https://packages.buildkite.com/helm-linux/helm-debian/gpgkey"
 GPG_PATH="/usr/share/keyrings/$REP_NAME.gpg"
-REP_LINK="https://baltocdn.com/helm/stable/debian"
+REP_LINK="https://packages.buildkite.com/helm-linux/helm-debian/any"
 REP_PATH="/etc/apt/sources.list.d/$REP_NAME.list"
-REP_INFO="deb [arch=$ARCH signed-by=$GPG_PATH] $REP_LINK all main"
+REP_INFO="deb [signed-by=$GPG_PATH] $REP_LINK any main"
 
 run_cmd "Downloading $REP_NAME key... " \
     "Failed to download $REP_NAME key." \
